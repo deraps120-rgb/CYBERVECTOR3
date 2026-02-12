@@ -1,0 +1,210 @@
+/* style.css - CYBERPUNK FINAL */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto+Mono:wght@400;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+
+:root {
+
+--bg-color: #050505;
+
+--card-bg: #111111;
+
+--neon-green: #00ff88;
+
+--text-main: #ffffff;
+
+body {
+    /* Основний колір */
+    background-color: #323741; 
+    
+    /* Градієнт: Світло зверху, темрява знизу */
+    background-image: radial-gradient(circle at 50% 0%, #181a17 0%, #1b1a1a 100%);
+    
+    background-attachment: fixed; /* Фон стоїть на місці при скролі */
+    color: var(--text-main);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0; padding: 0; line-height: 1.6;
+    display: flex; flex-direction: column; min-height: 100vh;
+}
+
+/* ТИПОГРАФІКА */
+h1, h2, h3 { text-transform: uppercase; font-weight: 900; margin-top: 0; letter-spacing: 1px; }
+h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; text-shadow: 0 0 20px rgba(0, 255, 136, 0.1); }
+h1 span { color: var(--neon-green); }
+h2 { font-size: 2.2rem; border-left: 5px solid var(--neon-green); padding-left: 20px; margin-bottom: 30px; background: linear-gradient(90deg, rgba(0,255,136,0.1), transparent); }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+
+/* ЛЕЙАУТ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 80px 0; border-bottom: 1px solid #111; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+/* НАВІГАЦІЯ */
+header { background: rgba(5, 5, 5, 0.95); border-bottom: 1px solid var(--neon-green); padding: 20px 0; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+.nav-wrap { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 24px; font-weight: 900; color: white; text-decoration: none; letter-spacing: 2px; }
+.logo span { color: var(--neon-green); }
+.menu a { color: white; text-decoration: none; margin-left: 25px; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+.menu a:hover, .menu a.active { color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); }
+
+/* ЕЛЕМЕНТИ */
+.btn { display: inline-block; background: var(--neon-green); color: rgb(66, 62, 62); padding: 15px 40px; font-weight: 900; text-transform: uppercase; text-decoration: none; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: 0.3s; letter-spacing: 1px; }
+.btn:hover { background: white; box-shadow: 0 0 20px var(--neon-green); transform: translateY(-2px); }
+
+.card { background: var(--card-bg); padding: 30px; border: 1px solid #222; transition: 0.4s; position: relative; overflow: hidden; }
+.card:hover { border-color: var(--neon-green); box-shadow: 0 0 30px rgba(0, 255, 136, 0.15); transform: translateY(-5px); }
+.card::before { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 3px; background: var(--neon-green); transition: 0.4s; }
+.card:hover::before { width: 100%; }
+
+.img-box { width: 100%; height: 300px; background: #151515; border: 1px solid #333; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.img-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: 0.5s; }
+.img-box:hover img { opacity: 1; transform: scale(1.1); }
+
+/* АНІМАЦІЇ (ВИПРАВЛЕНО) */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+
+/* ФУТЕР */
+.footer-cyber { background: #000; border-top: 1px solid #333; padding: 40px 0; margin-top: auto; }
+.student-info h4 { color: white; margin: 0; font-size: 1.2rem; text-transform: uppercase; }
+.student-info span { color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); }
+.socials a { color: #555; margin-left: 20px; font-size: 1.5rem; transition: 0.3s; }
+.socials a:hover { color: var(--neon-green); transform: scale(1.2); }
+/* ЕФЕКТ СВІТІННЯ ЗА МИШКОЮ */
+.cursor-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    /* Використовуємо твій неоновий колір, але напівпрозорий */
+    background: radial-gradient(circle, rgba(61, 70, 66, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none; /* Щоб мишка крізь нього клікала */
+    transform: translate(-50%, -50%);
+    z-index: -1; /* Щоб світіння було ПІД текстом */
+    transition: width 0.2s, height 0.2s; /* Плавність */
+    mix-blend-mode: screen; /* Робить світіння красивішим на темному фоні */
+}
+
+/* НОВИЙ, ТОНКИЙ РОЗДІЛЮВАЧ (ЯК НА КАРТИНЦІ) */
+.app-divider {
+    border: 0; /* Прибираємо стандартні рамки */
+    /* Робимо тонку, суцільну, темну лінію зверху. Колір підібрано під твій темний фон */
+    border-top: 1px solid #334155; 
+    height: 0; /* Висота більше не потрібна, бо є border */
+    margin: 60px 0; /* Відступи залишаємо */
+    
+    /* Прибираємо старі ефекти світіння та градієнту */
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+}
+
+/* ПЛАШКА ПЛАТФОРМИ */
+.platform-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--accent-color); /* Колір рамки як у акценту */
+    color: var(--accent-color);
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.platform-badge i {
+    margin-right: 8px;
+    font-size: 1rem;
+}
+/* СТИЛЬ ДЛЯ ПОРТФОЛІО */
+.portfolio-link {
+    display: block; /* Робить посилання блоком */
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+.work-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative;
+}
+
+/* Ефект при наведенні */
+.portfolio-link:hover .work-card {
+    transform: translateY(-10px); /* Підстрибує вгору */
+    border-color: var(--accent-color); /* Рамка стає кольоровою */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.work-info {
+    padding: 20px;
+}
+
+.work-info h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.work-info p {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    color: var(--accent-color); /* Колір категорії */
+}
+
+/* МІНІМАЛІСТИЧНІ КАРТКИ (БЕЗ ІКОНОК) */
+.tip-card {
+    background: var(--card-bg);
+    padding: 40px 30px; /* Більше відступів для "повітря" */
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left; /* Вирівнювання зліва виглядає серйозніше */
+    transition: 0.3s ease;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ефект при наведенні */
+.tip-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Акцентна лінія збоку при наведенні */
+.tip-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 0; /* Спочатку лінії немає */
+    background: var(--accent-color);
+    transition: 0.3s;
+}
+
+.tip-card:hover::before {
+    height: 100%; /* Лінія виростає на всю висоту */
+}
+
+.tip-card h3 {
+    color: var(--accent-color); /* Заголовок тепер кольоровий */
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+.tip-card p {
+    font-size: 1rem;
+    color:
+
+@media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } .nav-wrap { flex-direction: column; gap: 15px; } .menu { flex-wrap: wrap; justify-content: center; } h1 { font-size: 2.5rem; } }

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Уроки | CYBER VECTOR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrap">
+            <a href="index.html" class="logo">CYBER<span>VECTOR</span></a>
+            <nav class="menu">
+                <a href="index.html">Головна</a>
+                <a href="software.html">Додатки</a>
+                <a href="tutorials.html" class="active">Уроки</a>
+                <a href="tips.html">Фішки</a>
+                <a href="portfolio.html">Роботи</a>
+                <a href="contact.html">Контакти</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="section fade-in">
+        <div class="container">
+            <h1>ВІДЕО<br><span>НАВЧАННЯ</span></h1>
+            
+            <div class="grid-3" style="margin-top: 50px;">
+                
+                <div class="card">
+                    <div class="img-box" style="height: 200px; margin-bottom: 20px;"><img src="image/7.jpg"></div>
+                    <h3 style="color: var(--neon-green);">ILLUSTRATOR</h3>
+                    <p>Курс вивчення Adobe Illustrator з нуля. В курсі для початківців ми вивчатимемо роботу з програмою Ілюстратор та її можливостями. Ви навчитеся створювати векторну графіку, а також вивчіть усі основні можливості програми..</p>
+                    <a href="https://www.youtube.com/watch?v=c0lHmthp7Wo&list=PLDyJYA6aTY1m0dV9nSiNvtpELhKvnJ7Kv" target="_blank" class="btn" style="width:100%">YOUTUBE</a>
+                </div>
+
+                <div class="card">
+                    <div class="img-box" style="height: 200px; margin-bottom: 20px;"><img src="image/8.jpg"></div>
+                    <h3 style="color: var(--neon-green);">INFINITE DESIGN</h3>
+                    <p>Як малювати в Infinite Painter. Розповідаю про творчу програму, де я зараз малюю. Ну і спідпеїнт Тоторо, звичайно ж!</p>
+                    <a href="https://www.youtube.com/watch?v=Dj056rXGJBU" target="_blank" class="btn" style="width:100%">YOUTUBE</a>
+                </div>
+
+                <div class="card">
+                    <div class="img-box" style="height: 200px; margin-bottom: 20px;"><img src="image/9.jpg"></div>
+                    <h3 style="color: var(--neon-green);">AFFINITY</h3>
+                    <p>Відеоурок з оглядом інтерфейсу програми Affinity Designer. Розбираємо призначення основних елементів інтерфейсу, отримання довідки та підтримки.</p>
+                    <a href="https://www.youtube.com/watch?v=--UqRDPAmWo&list=PLm6u6NE1EXt6W-g5fqFeteQVL5lL_N6f-" target="_blank" class="btn" style="width:100%">YOUTUBE</a>
+                </div>
+
+                <div class="card">
+                    <div class="img-box" style="height: 200px; margin-bottom: 20px;"><img src="image/10.jpg"></div>
+                    <h3 style="color: var(--neon-green);">VECTOR INK</h3>
+                    <p>У цьому відео розберемося у новому для мене векторному графічному редакторі Vector Ink, а точніше у його web-версії, яка підходить для комп'ютера, iPad та планшетів Android.</p>
+                    <a href="https://www.youtube.com/watch?v=mfOC-QPy6e0&t=3s" target="_blank" class="btn" style="width:100%">YOUTUBE</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-cyber">
+        <div class="container nav-wrap">
+            <div class="student-info"><h4>ПІДГОТУВАВ <span>ЗУБАРЕЦЬ РОМАН</span></h4></div>
+            <div class="socials">
+                <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script>document.addEventListener("DOMContentLoaded",function(){setTimeout(()=>{document.querySelectorAll('.fade-in').forEach(el=>el.classList.add('visible'))},100)});</script>
+</body>
+<div class="cursor-glow"></div>
+<script>
+    const glow = document.querySelector('.cursor-glow');
+    
+    document.addEventListener('mousemove', (e) => {
+        // Рухаємо пляму за курсором
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+    });
+</script>
+</html>

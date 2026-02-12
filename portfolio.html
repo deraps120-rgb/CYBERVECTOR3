@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мої Роботи | CYBER VECTOR</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrap">
+            <a href="index.html" class="logo">CYBER<span>VECTOR</span></a>
+            <nav class="menu">
+                <a href="index.html">Головна</a>
+                <a href="software.html">Додатки</a>
+                <a href="tutorials.html">Уроки</a>
+                <a href="tips.html">Фішки</a>
+                <a href="portfolio.html" class="active">Роботи</a>
+                <a href="contact.html">Контакти</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="section fade-in">
+        <div class="container">
+            <h1 style="text-align: center;">ГАЛЕРЕЯ <br><span>ПРОЕКТІВ</span></h1>
+            <p style="text-align: center; margin-bottom: 60px;">
+                Клікніть на роботу, щоб завантажити її.
+            </p>
+
+            <div class="grid-3">
+
+                <a href="1/referat.docx" class="portfolio-link" target="_blank">
+                    <div class="work-card">
+                        <div class="img-box" style="height: 250px;">
+                            <img src="image2/1.jpg" alt="Реферат">
+                        </div>
+                        <div class="work-info">
+                            <h3>Реферат</h3>
+                            <p>Додатки для роботи з векторною графікою</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="1/presentation.pptx" class="portfolio-link" target="_blank">
+                    <div class="work-card">
+                        <div class="img-box" style="height: 250px;">
+                            <img src="image2/6.jpg" alt="Презентація">
+                        </div>
+                        <div class="work-info">
+                            <h3>Презентація</h3>
+                            <p>Основні інструменти для роботи з векторною графікою у Vectornator
+</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="1/booklet.pdf" class="portfolio-link" target="_blank">
+                    <div class="work-card">
+                        <div class="img-box" style="height: 250px;">
+                            <img src="image2/2.jpg" alt="Буклет">
+                        </div>
+                        <div class="work-info">
+                            <h3>Буклет</h3>
+                            <p>Інтерфейс</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="1/test.pptx" class="portfolio-link" target="_blank">
+                    <div class="work-card">
+                        <div class="img-box" style="height: 250px;">
+                            <img src="image2/3.jpg" alt="Тест">
+                        </div>
+                        <div class="work-info">
+                            <h3>Тест</h3>
+                            <p>Абстракція</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="1/infografica.pdf" class="portfolio-link" target="_blank">
+                    <div class="work-card">
+                        <div class="img-box" style="height: 250px;">
+                            <img src="image2/4.jpg" alt="Інфографіка">
+                        </div>
+                        <div class="work-info">
+                            <h3>Інфографіка</h3>
+                            <p>Типографіка</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="1/foto.rar" class="portfolio-link" target="_blank">
+                    <div class="work-card">
+                        <div class="img-box" style="height: 250px;">
+                            <img src="https://source.unsplash.com/random/500x500/?icon,set" alt="Фотокнига">
+                        </div>
+                        <div class="work-info">
+                            <h3>Фотокнига</h3>
+                            <p>Іконки</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="1/video.mp4" class="portfolio-link" target="_blank">
+                    <div class="work-card">
+                        <div class="img-box" style="height: 250px;">
+                            <img src="image2/5.jpg" alt="Відеоролик">
+                        </div>
+                        <div class="work-info">
+                            <h3>Відеоролик</h3>
+                            <p>Дипломна робота</p>
+                        </div>
+                    </div>
+                </a>
+
+            </div> 
+            </div>
+    </div>
+
+    <footer class="footer-cyber">
+        <div class="container nav-wrap">
+            <div class="student-info">
+                <h4>ПІДГОТУВАВ <span>ЗУБАРЕЦЬ РОМАН</span></h4>
+            </div>
+            <div class="socials">
+                <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+            }, 100);
+        });
+    </script>
+</body>
+<div class="cursor-glow"></div>
+<script>
+    const glow = document.querySelector('.cursor-glow');
+    
+    document.addEventListener('mousemove', (e) => {
+        // Рухаємо пляму за курсором
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+    });
+</script>
+</html>
